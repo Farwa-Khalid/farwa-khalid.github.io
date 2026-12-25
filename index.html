@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Farwa Khalid builds the whole stack">
 <meta property="og:description" content="Ten projects, one showreel. React, Node.js, Python, AI, Docker and AWS.">
-<meta property="og:image" content="https://farwa-khalid.github.io/img/og.jpg">
+<meta property="og:image" content="https://farwa-khalid.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://farwa-khalid.github.io/">
@@ -81,7 +81,7 @@ header .me{margin-right:auto;gap:12px;font-size:25px}
 </style>
 <section class="band" id="reel"><div class="in">
 <h2>Ten projects in 74 seconds</h2>
-<video id="rv" controls playsinline preload="metadata" poster="img/reel.jpg" src="media/showreel.mp4"></video>
+<video id="rv" controls playsinline preload="metadata" poster="reel.jpg" src="showreel.mp4"></video>
 <div class="chap" id="chap" aria-label="Jump to a project in the showreel"></div>
 </div></section>
 
@@ -181,7 +181,7 @@ const K={"tm": ["#DDE4EE", "#0F293A", "#0F293A", "#0F293A", "#FFFFFF"], "blink":
 const hue=p=>{const[b,f,e,t,u]=K[p.k];return `--bg:${b};--fg:${f};--edge:${e};--tag:${t};--tagt:${u}`};
 const chips=p=>`<ul>${p.t.map(t=>`<li>${t}</li>`).join('')}</ul>`;
 const links=p=>`<div class="links">${p.l.map(([t,u])=>`<a href="${u.startsWith('http')?u:G+u}">${t}${t=='Code'?` <span style="position:absolute;clip-path:inset(50%)">for ${p.n}</span>`:''}</a>`).join('')}</div>`;
-const shot=p=>`<div class="shot"><video muted loop playsinline preload="none" poster="img/${p.k}.jpg" src="media/${p.k}.mp4" aria-label="Screen recording of ${p.n}"></video><button type="button" aria-label="Play the ${p.n} clip">Play</button></div>`;
+const shot=p=>`<div class="shot"><video muted loop playsinline preload="none" poster="${p.k}.jpg" src="${p.k}.mp4" aria-label="Screen recording of ${p.n}"></video><button type="button" aria-label="Play the ${p.n} clip">Play</button></div>`;
 const text=p=>`<h3>${p.n}</h3><p class="lede">${p.lede}</p><p>${p.d}</p>`;
 const sec=(p,cls,body)=>`<section class="band proj ${cls}" id="p-${p.k}" style="${hue(p)}"><div class="in">${body}</div></section>`;
 $('work').innerHTML=P.map(p=>{
@@ -193,7 +193,7 @@ $('work').innerHTML=P.map(p=>{
 
 // hero stack: TextMind on top
 const edge=['tomato','butter','paper','ink','pine'];
-$('stack').innerHTML=[...P].reverse().map((p,i)=>`<button type="button" data-k="${p.k}" aria-label="Go to ${p.n}" style="--i:${i};--e:var(--${edge[i%5]})">${[12,10,8,6,4,2].map(z=>`<i style="transform:translateZ(${-z}px)"></i>`).join('')}<img src="img/plate-${p.k}.webp" alt=""></button>`).join('');
+$('stack').innerHTML=[...P].reverse().map((p,i)=>`<button type="button" data-k="${p.k}" aria-label="Go to ${p.n}" style="--i:${i};--e:var(--${edge[i%5]})">${[12,10,8,6,4,2].map(z=>`<i style="transform:translateZ(${-z}px)"></i>`).join('')}<img src="plate-${p.k}.webp" alt=""></button>`).join('');
 const tag=$('tag'),say=e=>{const b=e.target.closest('button');tag.textContent=b?by[b.dataset.k].n:'Pick a layer to open that project'};
 $('stack').addEventListener('pointerover',say);$('stack').addEventListener('focusin',say);$('stack').addEventListener('pointerleave',()=>tag.textContent='Pick a layer to open that project');
 const go=k=>$('p-'+k).scrollIntoView();
@@ -211,7 +211,7 @@ $('chap').addEventListener('click',async e=>{const b=e.target.closest('button');
  const jump=async()=>{const s=once(rv,'seeked');rv.currentTime=at;await Promise.race([s,new Promise(r=>setTimeout(r,2500))]);return Math.abs(rv.currentTime-at)<4};
  // some hosts can't jump inside a video file: then load the whole file once and jump in that copy
  if(!await jump()&&!whole){name.textContent='Loading';
-  try{const f=await(await fetch('media/showreel.mp4',{cache:'no-store'})).blob(),m=once(rv,'loadedmetadata');rv.src=URL.createObjectURL(f);await m;whole=true;await jump()}catch{}
+  try{const f=await(await fetch('showreel.mp4',{cache:'no-store'})).blob(),m=once(rv,'loadedmetadata');rv.src=URL.createObjectURL(f);await m;whole=true;await jump()}catch{}
   name.textContent=label}
  rv.play().catch(()=>{})});
 rv.addEventListener('timeupdate',()=>{const t=rv.currentTime;[...$('chap').children].forEach((b,i)=>b.setAttribute('aria-current',t>=P[i].s&&t<(P[i+1]?.s??64)))});
